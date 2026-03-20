@@ -1,0 +1,2627 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>B2G Assessoria — Brandbook · Red Noir Edition</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --crimson: #EF233C;
+    --obsidian: #0A0A0A;
+    --white: #FFFFFF;
+    --carbon: #18181B;
+    --slate: #27272A;
+    --muted: #71717A;
+    --deep-red: #7F1D1D;
+    --off-white: #F4F4F5;
+    --grad-hero: linear-gradient(135deg, #0A0A0A, #1A0505, #0A0A0A);
+    --grad-cta: linear-gradient(90deg, #EF233C, #B91C1C);
+    --grad-surface: linear-gradient(180deg, #18181B, #27272A);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--obsidian);
+    color: var(--white);
+    font-family: 'Inter', sans-serif;
+    font-size: 16px;
+    line-height: 1.65;
+    overflow-x: hidden;
+  }
+
+  /* ── GRID DE FUNDO ── */
+  .dot-grid {
+    background-image: radial-gradient(circle, rgba(255,255,255,0.04) 1px, transparent 1px);
+    background-size: 24px 24px;
+  }
+
+  /* ── SCROLLBAR ── */
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: var(--obsidian); }
+  ::-webkit-scrollbar-thumb { background: var(--crimson); border-radius: 2px; }
+
+  /* ── LAYOUT ── */
+  .container { max-width: 1200px; margin: 0 auto; padding: 0 80px; }
+  @media (max-width: 768px) { .container { padding: 0 24px; } }
+
+  section { padding: 120px 0; }
+  @media (max-width: 768px) { section { padding: 80px 0; } }
+
+  /* ── DIVISOR ── */
+  .divider {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--crimson), transparent);
+    margin: 0;
+  }
+  .divider-dot {
+    position: relative;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--crimson), transparent);
+  }
+  .divider-dot::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    width: 6px;
+    height: 6px;
+    background: var(--crimson);
+    border-radius: 50%;
+  }
+
+  /* ── BADGE / TAG ── */
+  .badge {
+    display: inline-block;
+    background: rgba(239, 35, 60, 0.1);
+    border: 1px solid rgba(239, 35, 60, 0.3);
+    color: var(--crimson);
+    font-family: 'Inter', sans-serif;
+    font-weight: 600;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    padding: 4px 12px;
+    border-radius: 100px;
+  }
+
+  /* ── LABEL / H4 ── */
+  .label {
+    font-family: 'Inter', sans-serif;
+    font-weight: 600;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+  }
+
+  /* ── SECTION HEADING ── */
+  .section-number {
+    font-family: 'Manrope', sans-serif;
+    font-weight: 800;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--crimson);
+    display: block;
+    margin-bottom: 16px;
+  }
+  .section-title {
+    font-family: 'Manrope', sans-serif;
+    font-weight: 800;
+    font-size: 48px;
+    line-height: 1.08;
+    letter-spacing: -0.01em;
+    color: var(--white);
+    margin-bottom: 16px;
+  }
+  .section-subtitle {
+    font-family: 'Inter', sans-serif;
+    font-size: 16px;
+    color: var(--muted);
+    max-width: 560px;
+  }
+  @media (max-width: 768px) {
+    .section-title { font-size: 32px; }
+  }
+
+  /* ══════════════════════════════════════
+     CAPA / HERO
+  ══════════════════════════════════════ */
+  .cover {
+    min-height: 100vh;
+    background: var(--grad-hero);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .cover.dot-grid {}
+
+  .cover-noise {
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(circle, rgba(255,255,255,0.04) 1px, transparent 1px);
+    background-size: 24px 24px;
+    pointer-events: none;
+  }
+
+  .cover-glow {
+    position: absolute;
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, rgba(239,35,60,0.12) 0%, transparent 70%);
+    top: -100px;
+    right: -100px;
+    pointer-events: none;
+  }
+  .cover-glow-2 {
+    position: absolute;
+    width: 400px;
+    height: 400px;
+    background: radial-gradient(circle, rgba(239,35,60,0.06) 0%, transparent 70%);
+    bottom: 0;
+    left: -100px;
+    pointer-events: none;
+  }
+
+  .cover-content { position: relative; z-index: 1; }
+
+  .cover-eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 48px;
+  }
+
+  .cover-line {
+    width: 48px;
+    height: 1px;
+    background: var(--crimson);
+  }
+
+  .cover-badge {
+    font-family: 'Inter', sans-serif;
+    font-weight: 600;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--crimson);
+  }
+
+  .cover-logo {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    margin-bottom: 64px;
+    animation: fadeUp 1s ease 0.1s both;
+  }
+
+  .logo-symbol {
+    width: 64px;
+    height: 44px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .logo-symbol svg {
+    width: 64px;
+    height: 44px;
+  }
+
+  .logo-text { display: flex; flex-direction: column; gap: 4px; }
+
+  .logo-b2g {
+    font-family: 'Manrope', sans-serif;
+    font-weight: 800;
+    font-size: 40px;
+    letter-spacing: -0.02em;
+    color: var(--white);
+    line-height: 1;
+  }
+
+  .logo-assessoria {
+    font-family: 'Inter', sans-serif;
+    font-weight: 600;
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+    line-height: 1;
+  }
+
+  .cover-title {
+    font-family: 'Manrope', sans-serif;
+    font-weight: 800;
+    font-size: 80px;
+    line-height: 1.0;
+    letter-spacing: -0.02em;
+    color: var(--white);
+    margin-bottom: 32px;
+    animation: fadeUp 1s ease 0.3s both;
+  }
+
+  .cover-title span {
+    color: var(--crimson);
+  }
+
+  .cover-meta {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+    animation: fadeUp 1s ease 0.5s both;
+  }
+
+  .cover-meta-item { display: flex; flex-direction: column; gap: 4px; }
+  .cover-meta-label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); }
+  .cover-meta-value { font-family: 'Manrope', sans-serif; font-weight: 700; font-size: 15px; color: var(--white); }
+  .cover-meta-sep { width: 1px; height: 40px; background: var(--slate); }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @media (max-width: 768px) {
+    .cover-title { font-size: 40px; }
+    .cover-meta { flex-wrap: wrap; gap: 24px; }
+    .cover-meta-sep { display: none; }
+  }
+
+  /* ══════════════════════════════════════
+     NAV STICKY
+  ══════════════════════════════════════ */
+  .nav-sticky {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(10,10,10,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--slate);
+    padding: 0 80px;
+  }
+
+  .nav-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 56px;
+  }
+
+  .nav-brand {
+    font-family: 'Manrope', sans-serif;
+    font-weight: 800;
+    font-size: 18px;
+    letter-spacing: -0.02em;
+    color: var(--white);
+  }
+  .nav-brand span { color: var(--crimson); }
+
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 200ms;
+  }
+  .nav-links a:hover { color: var(--white); }
+
+  .nav-edition {
+    background: rgba(239,35,60,0.1);
+    border: 1px solid rgba(239,35,60,0.3);
+    color: var(--crimson);
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    padding: 4px 10px;
+    border-radius: 100px;
+  }
+
+  @media (max-width: 768px) {
+    .nav-sticky { padding: 0 24px; }
+    .nav-links { display: none; }
+  }
+
+  /* ══════════════════════════════════════
+     1. CONCEITO
+  ══════════════════════════════════════ */
+  .conceito { background: var(--obsidian); }
+
+  .conceito-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: start;
+    margin-top: 64px;
+  }
+
+  .conceito-statement {
+    font-family: 'Manrope', sans-serif;
+    font-weight: 700;
+    font-size: 28px;
+    line-height: 1.4;
+    letter-spacing: -0.01em;
+    color: var(--white);
+    border-left: 3px solid var(--crimson);
+    padding-left: 24px;
+    margin-bottom: 40px;
+  }
+
+  .conceito-refs {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .conceito-ref-item {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 16px 20px;
+    background: var(--carbon);
+    border: 1px solid var(--slate);
+    border-radius: 8px;
+    transition: border-color 200ms;
+  }
+  .conceito-ref-item:hover { border-color: var(--crimson); }
+
+  .conceito-ref-dot {
+    width: 8px;
+    height: 8px;
+    background: var(--crimson);
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  .conceito-ref-name {
+    font-family: 'Manrope', sans-serif;
+    font-weight: 700;
+    font-size: 16px;
+    color: var(--white);
+  }
+
+  .conceito-ref-desc {
+    font-size: 13px;
+    color: var(--muted);
+    margin-left: auto;
+  }
+
+  .conceito-right { display: flex; flex-direction: column; gap: 32px; }
+
+  .territory-card {
+    padding: 32px;
+    background: var(--carbon);
+    border: 1px solid var(--slate);
+    border-radius: 8px;
+    position: relative;
+    overflow: hidden;
+  }
+  .territory-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: var(--grad-cta);
+  }
+
+  .territory-label {
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--crimson);
+    margin-bottom: 12px;
+  }
+
+  .territory-text {
+    font-size: 15px;
+    color: var(--off-white);
+    line-height: 1.65;
+  }
+
+  @media (max-width: 768px) {
+    .conceito-grid { grid-template-columns: 1fr; gap: 48px; }
+  }
+
+  /* ══════════════════════════════════════
+     2. CORES
+  ══════════════════════════════════════ */
+  .cores { background: var(--carbon); }
+
+  .cores-grid { display: flex; flex-direction: column; gap: 48px; margin-top: 64px; }
+
+  .cores-group-title {
+    font-family: 'Manrope', sans-serif;
+    font-weight: 700;
+    font-size: 18px;
+    letter-spacing: -0.01em;
+    color: var(--muted);
+    margin-bottom: 24px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    font-size: 12px;
+  }
+
+  .swatches { display: flex; gap: 16px; flex-wrap: wrap; }
+
+  .swatch {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    flex: 1;
+    min-width: 140px;
+  }
+
+  .swatch-color {
+    height: 100px;
+    border-radius: 8px;
+    border: 1px solid rgba(255,255,255,0.08);
+    position: relative;
+    overflow: hidden;
+    transition: transform 200ms;
+    cursor: default;
+  }
+  .swatch-color:hover { transform: translateY(-4px); }
+
+  .swatch-hex-overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: flex-end;
+    padding: 10px;
+    opacity: 0;
+    transition: opacity 200ms;
+    background: linear-gradient(to top, rgba(0,0,0,0.7), transparent);
+  }
+  .swatch-color:hover .swatch-hex-overlay { opacity: 1; }
+  .swatch-hex-overlay span {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    color: #fff;
+    letter-spacing: 0.05em;
+  }
+
+  .swatch-info {}
+  .swatch-name {
+    font-family: 'Manrope', sans-serif;
+    font-weight: 700;
+    font-size: 14px;
+    color: var(--white);
+    margin-bottom: 2px;
+  }
+  .swatch-hex {
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+    margin-bottom: 4px;
+  }
+  .swatch-use {
+    font-size: 11px;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+
+  /* Gradients */
+  .gradients-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+  }
+
+  .gradient-card {
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid var(--slate);
+  }
+
+  .gradient-preview {
+    height: 80px;
+  }
+
+  .gradient-info {
+    padding: 16px;
+    background: var(--obsidian);
+  }
+
+  .gradient-name {
+    font-family: 'Manrope', sans-serif;
+    font-weight: 700;
+    font-size: 13px;
+    color: var(--white);
+    margin-bottom: 4px;
+  }
+  .gradient-desc {
+    font-size: 11px;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+
+  @media (max-width: 768px) {
+    .swatches { gap: 12px; }
+    .swatch { min-width: 120px; }
+    .gradients-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  /* ══════════════════════════════════════
+     3. TIPOGRAFIA
+  ══════════════════════════════════════ */
+  .tipografia { background: var(--obsidian); }
+
+  .tipo-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 48px;
+    margin-top: 64px;
+    margin-bottom: 64px;
+  }
+
+  .font-card {
+    padding: 40px;
+    background: var(--carbon);
+    border: 1px solid var(--slate);
+    border-radius: 8px;
+    position: relative;
+    overflow: hidden;
+    transition: border-color 200ms;
+  }
+  .font-card:hover { border-color: rgba(239,35,60,0.4); }
+
+  .font-tag {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--crimson);
+    margin-bottom: 24px;
+    background: rgba(239,35,60,0.08);
+    padding: 4px 10px;
+    border-radius: 4px;
+  }
+
+  .font-display-name {
+    font-size: 13px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+    margin-bottom: 16px;
+  }
+
+  .font-specimen {
+    margin-bottom: 24px;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+  }
+
+  .font-source {
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+  .font-source span { color: var(--white); }
+
+  /* Hierarquia */
+  .hierarquia-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    margin-top: 0;
+  }
+
+  .hierarquia-table th {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+    padding: 12px 20px;
+    text-align: left;
+    border-bottom: 1px solid var(--slate);
+    background: var(--carbon);
+  }
+  .hierarquia-table th:first-child { border-radius: 8px 0 0 0; }
+  .hierarquia-table th:last-child { border-radius: 0 8px 0 0; }
+
+  .hierarquia-table td {
+    padding: 20px;
+    border-bottom: 1px solid var(--slate);
+    vertical-align: middle;
+    background: var(--obsidian);
+  }
+  .hierarquia-table tr:last-child td { border-bottom: none; }
+  .hierarquia-table tr:last-child td:first-child { border-radius: 0 0 0 8px; }
+  .hierarquia-table tr:last-child td:last-child { border-radius: 0 0 8px 0; }
+  .hierarquia-table tr:hover td { background: rgba(255,255,255,0.02); }
+
+  .hier-level { font-size: 13px; font-weight: 600; color: var(--crimson); }
+  .hier-font { font-size: 13px; color: var(--muted); }
+  .hier-weight { font-size: 13px; color: var(--white); font-variant-numeric: tabular-nums; }
+  .hier-size { font-size: 13px; color: var(--white); font-variant-numeric: tabular-nums; }
+
+  .hier-preview-h1 { font-family: 'Manrope', sans-serif; font-weight: 800; font-size: 36px; line-height: 1.05; letter-spacing: -0.02em; }
+  .hier-preview-h2 { font-family: 'Manrope', sans-serif; font-weight: 700; font-size: 28px; line-height: 1.08; letter-spacing: -0.01em; }
+  .hier-preview-h3 { font-family: 'Manrope', sans-serif; font-weight: 700; font-size: 20px; line-height: 1.1; letter-spacing: -0.01em; }
+  .hier-preview-h4 { font-family: 'Inter', sans-serif; font-weight: 600; font-size: 14px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); }
+  .hier-preview-body-lg { font-family: 'Inter', sans-serif; font-weight: 400; font-size: 18px; line-height: 1.65; }
+  .hier-preview-body { font-family: 'Inter', sans-serif; font-weight: 400; font-size: 15px; line-height: 1.65; }
+  .hier-preview-caption { font-family: 'Inter', sans-serif; font-weight: 400; font-size: 13px; letter-spacing: 0.02em; color: var(--muted); }
+
+  @media (max-width: 768px) {
+    .tipo-grid { grid-template-columns: 1fr; }
+    .hierarquia-table { font-size: 12px; }
+    .hier-preview-h1 { font-size: 24px; }
+    .hier-preview-h2 { font-size: 20px; }
+  }
+
+  /* ══════════════════════════════════════
+     4. LOGO
+  ══════════════════════════════════════ */
+  .logo-section { background: var(--carbon); }
+
+  .logo-variations {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin-top: 64px;
+    margin-bottom: 64px;
+  }
+
+  .logo-var-card {
+    background: var(--obsidian);
+    border: 1px solid var(--slate);
+    border-radius: 8px;
+    overflow: hidden;
+    transition: border-color 200ms;
+  }
+  .logo-var-card:hover { border-color: var(--crimson); }
+
+  .logo-var-preview {
+    height: 180px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 32px;
+    position: relative;
+    background-image: radial-gradient(circle, rgba(255,255,255,0.03) 1px, transparent 1px);
+    background-size: 20px 20px;
+  }
+
+  /* Versão branca para light */
+  .logo-var-preview.light-bg {
+    background: #F4F4F5;
+    background-image: radial-gradient(circle, rgba(0,0,0,0.06) 1px, transparent 1px);
+    background-size: 20px 20px;
+  }
+
+  .logo-var-info {
+    padding: 20px;
+    border-top: 1px solid var(--slate);
+  }
+
+  .logo-var-num {
+    font-size: 10px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--crimson);
+    margin-bottom: 4px;
+  }
+
+  .logo-var-name {
+    font-family: 'Manrope', sans-serif;
+    font-weight: 700;
+    font-size: 15px;
+    color: var(--white);
+    margin-bottom: 4px;
+  }
+
+  .logo-var-use {
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+
+  /* Logo componentes inline */
+  .logo-horizontal {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .logo-vertical-layout {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    text-align: center;
+  }
+
+  .logo-mono-white {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .logo-mono-dark {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  /* Clear space visual */
+  .clear-space-demo {
+    padding: 32px;
+    background: var(--obsidian);
+    border: 1px solid var(--slate);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 64px;
+  }
+
+  .clear-space-box {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .clear-space-zone {
+    position: absolute;
+    inset: -20px;
+    border: 1px dashed rgba(239,35,60,0.3);
+    border-radius: 4px;
+  }
+  .clear-space-label {
+    position: absolute;
+    bottom: -48px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 11px;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+  .clear-space-arrow {
+    font-size: 11px;
+    color: rgba(239,35,60,0.5);
+    white-space: nowrap;
+  }
+
+  @media (max-width: 768px) {
+    .logo-variations { grid-template-columns: repeat(2, 1fr); }
+    .clear-space-demo { flex-direction: column; gap: 40px; }
+  }
+
+  /* ══════════════════════════════════════
+     5. ELEMENTOS GRÁFICOS
+  ══════════════════════════════════════ */
+  .elementos { background: var(--obsidian); }
+
+  .elementos-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    margin-top: 64px;
+  }
+
+  .elem-card {
+    padding: 32px;
+    background: var(--carbon);
+    border: 1px solid var(--slate);
+    border-radius: 8px;
+    transition: border-color 200ms;
+  }
+  .elem-card:hover { border-color: rgba(239,35,60,0.3); }
+  .elem-card.premium { box-shadow: 0 0 40px rgba(239,35,60,0.1); border-color: rgba(239,35,60,0.2); }
+
+  .elem-card-title {
+    font-family: 'Manrope', sans-serif;
+    font-weight: 700;
+    font-size: 16px;
+    color: var(--white);
+    margin-bottom: 24px;
+  }
+
+  .elem-preview {
+    margin-bottom: 20px;
+    min-height: 60px;
+    display: flex;
+    align-items: center;
+  }
+
+  .elem-desc {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  /* Divisores demo */
+  .div-demo-a {
+    width: 100%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--crimson), transparent);
+  }
+  .div-demo-b {
+    width: 100%;
+    position: relative;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--crimson), transparent);
+  }
+  .div-demo-b::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    width: 6px;
+    height: 6px;
+    background: var(--crimson);
+    border-radius: 50%;
+  }
+
+  /* Ícones demo */
+  .icons-demo {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .icon-item {
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid var(--slate);
+    border-radius: 8px;
+    color: var(--muted);
+    transition: all 200ms;
+    cursor: pointer;
+  }
+  .icon-item:hover {
+    color: var(--crimson);
+    border-color: var(--crimson);
+  }
+
+  /* Glow demo */
+  .glow-demo-btn {
+    display: inline-block;
+    padding: 12px 24px;
+    background: var(--grad-cta);
+    color: #fff;
+    font-family: 'Inter', sans-serif;
+    font-weight: 600;
+    font-size: 14px;
+    border-radius: 6px;
+    box-shadow: 0 0 60px rgba(239,35,60,0.3), 0 0 120px rgba(239,35,60,0.1);
+    cursor: default;
+  }
+
+  /* Grid texture demo */
+  .grid-texture-demo {
+    width: 100%;
+    height: 80px;
+    background: var(--obsidian);
+    background-image: radial-gradient(circle, rgba(255,255,255,0.04) 1px, transparent 1px);
+    background-size: 24px 24px;
+    border-radius: 6px;
+    border: 1px solid var(--slate);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--muted);
+    font-size: 12px;
+    font-family: 'Inter', sans-serif;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  @media (max-width: 768px) {
+    .elementos-grid { grid-template-columns: 1fr; }
+  }
+
+  /* ══════════════════════════════════════
+     6. COMPONENTES UI
+  ══════════════════════════════════════ */
+  .componentes { background: var(--carbon); }
+
+  .comp-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    margin-top: 64px;
+  }
+
+  .comp-card {
+    padding: 32px;
+    background: var(--obsidian);
+    border: 1px solid var(--slate);
+    border-radius: 8px;
+  }
+
+  .comp-card-title {
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+    margin-bottom: 24px;
+  }
+
+  .comp-preview {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-bottom: 24px;
+  }
+
+  .comp-spec {
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.8;
+    border-top: 1px solid var(--slate);
+    padding-top: 20px;
+    font-family: 'Inter', sans-serif;
+  }
+  .comp-spec strong { color: var(--off-white); }
+
+  /* Botões */
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 14px 28px;
+    background: var(--crimson);
+    color: #fff;
+    font-family: 'Inter', sans-serif;
+    font-weight: 600;
+    font-size: 15px;
+    border-radius: 6px;
+    border: none;
+    cursor: pointer;
+    transition: background 200ms, box-shadow 200ms;
+  }
+  .btn-primary:hover {
+    background: #DC1F35;
+    box-shadow: 0 0 40px rgba(239,35,60,0.3);
+  }
+
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 14px 28px;
+    background: transparent;
+    color: var(--white);
+    font-family: 'Inter', sans-serif;
+    font-weight: 600;
+    font-size: 15px;
+    border-radius: 6px;
+    border: 1px solid var(--slate);
+    cursor: pointer;
+    transition: border-color 200ms, color 200ms;
+  }
+  .btn-secondary:hover {
+    border-color: var(--crimson);
+    color: var(--crimson);
+  }
+
+  /* Badge */
+  .badge-demo {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  /* Stat */
+  .stat-row {
+    display: flex;
+    gap: 48px;
+    flex-wrap: wrap;
+  }
+
+  .stat-item {}
+  .stat-num {
+    font-family: 'Manrope', sans-serif;
+    font-weight: 800;
+    font-size: 56px;
+    color: var(--white);
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+  .stat-num span { color: var(--crimson); }
+  .stat-line {
+    width: 32px;
+    height: 2px;
+    background: var(--crimson);
+    margin-bottom: 8px;
+  }
+  .stat-label {
+    font-size: 13px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+  }
+
+  @media (max-width: 768px) {
+    .comp-grid { grid-template-columns: 1fr; }
+  }
+
+  /* ══════════════════════════════════════
+     7. APLICAÇÕES
+  ══════════════════════════════════════ */
+  .aplicacoes { background: var(--obsidian); }
+
+  .apl-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+    margin-top: 64px;
+  }
+
+  .apl-card {
+    border: 1px solid var(--slate);
+    border-radius: 12px;
+    overflow: hidden;
+    background: var(--carbon);
+  }
+
+  .apl-card-header {
+    padding: 20px 24px;
+    border-bottom: 1px solid var(--slate);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .apl-card-title {
+    font-family: 'Manrope', sans-serif;
+    font-weight: 700;
+    font-size: 14px;
+    color: var(--white);
+  }
+  .apl-card-size { font-size: 12px; color: var(--muted); }
+
+  .apl-card-body { padding: 32px; }
+
+  /* Mockup LP */
+  .lp-mockup {
+    background: var(--obsidian);
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid var(--slate);
+    font-size: 0;
+  }
+
+  .lp-section-hero {
+    background: linear-gradient(135deg, #0A0A0A, #1A0505, #0A0A0A);
+    background-image: radial-gradient(circle, rgba(255,255,255,0.04) 1px, transparent 1px);
+    background-size: 24px 24px;
+    padding: 24px 20px;
+    position: relative;
+  }
+
+  .lp-section-hero::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--crimson), transparent);
+  }
+
+  .lp-hero-badge {
+    display: inline-block;
+    background: rgba(239,35,60,0.1);
+    border: 1px solid rgba(239,35,60,0.3);
+    color: var(--crimson);
+    font-size: 8px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    padding: 3px 8px;
+    border-radius: 100px;
+    margin-bottom: 10px;
+  }
+
+  .lp-hero-h1 {
+    font-family: 'Manrope', sans-serif;
+    font-weight: 800;
+    font-size: 22px;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    color: var(--white);
+    margin-bottom: 8px;
+  }
+  .lp-hero-h1 span { color: var(--crimson); }
+  .lp-hero-p {
+    font-size: 10px;
+    color: var(--muted);
+    line-height: 1.6;
+    max-width: 260px;
+    margin-bottom: 14px;
+  }
+
+  .lp-hero-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 16px;
+    background: var(--crimson);
+    color: #fff;
+    font-size: 10px;
+    font-weight: 600;
+    border-radius: 4px;
+  }
+
+  .lp-section-problema {
+    background: var(--carbon);
+    padding: 20px;
+  }
+
+  .lp-mini-label {
+    font-size: 8px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--crimson);
+    margin-bottom: 8px;
+  }
+
+  .lp-mini-h2 {
+    font-family: 'Manrope', sans-serif;
+    font-weight: 800;
+    font-size: 14px;
+    color: var(--white);
+    margin-bottom: 12px;
+  }
+
+  .lp-mini-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+  }
+
+  .lp-mini-card {
+    background: var(--obsidian);
+    border: 1px solid var(--slate);
+    border-radius: 4px;
+    padding: 10px;
+  }
+  .lp-mini-card-icon {
+    width: 16px;
+    height: 16px;
+    background: rgba(239,35,60,0.15);
+    border-radius: 4px;
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .lp-mini-card-text {
+    font-size: 8px;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+
+  /* Story mockup */
+  .story-mockup {
+    width: 160px;
+    height: 284px;
+    background: var(--obsidian);
+    border-radius: 20px;
+    overflow: hidden;
+    border: 1px solid var(--slate);
+    position: relative;
+    margin: 0 auto;
+    background-image: radial-gradient(circle, rgba(255,255,255,0.04) 1px, transparent 1px);
+    background-size: 20px 20px;
+  }
+
+  .story-logo {
+    position: absolute;
+    top: 16px;
+    left: 16px;
+  }
+
+  .story-center-content {
+    position: absolute;
+    top: 50%;
+    left: 16px;
+    right: 16px;
+    transform: translateY(-60%);
+  }
+
+  .story-headline {
+    font-family: 'Manrope', sans-serif;
+    font-weight: 800;
+    font-size: 20px;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    color: var(--white);
+    margin-bottom: 8px;
+  }
+  .story-headline span { color: var(--crimson); }
+
+  .story-subtext {
+    font-size: 9px;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+
+  .story-cta {
+    position: absolute;
+    bottom: 20px;
+    left: 16px;
+    right: 16px;
+  }
+
+  .story-cta-badge {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--crimson);
+    color: #fff;
+    font-size: 8px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    padding: 6px 12px;
+    border-radius: 100px;
+  }
+
+  /* Post mockup */
+  .post-mockup {
+    width: 200px;
+    height: 200px;
+    background: var(--obsidian);
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid var(--slate);
+    margin: 0 auto;
+    position: relative;
+    background-image: radial-gradient(circle, rgba(255,255,255,0.04) 1px, transparent 1px);
+    background-size: 20px 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 24px;
+  }
+
+  .post-mockup::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 3px;
+    background: var(--crimson);
+  }
+
+  .post-mini-label {
+    font-size: 7px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--crimson);
+    margin-bottom: 8px;
+  }
+
+  .post-mini-title {
+    font-family: 'Manrope', sans-serif;
+    font-weight: 800;
+    font-size: 16px;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    color: var(--white);
+    margin-bottom: 8px;
+  }
+  .post-mini-title span { color: var(--crimson); }
+
+  .post-mini-body {
+    font-size: 7px;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+
+  .apl-section-colors {
+    margin-top: 32px;
+  }
+
+  .apl-colors-label {
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+    margin-bottom: 16px;
+  }
+
+  .apl-colors-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .apl-color-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  .apl-color-dot {
+    width: 16px;
+    height: 16px;
+    border-radius: 4px;
+    flex-shrink: 0;
+  }
+
+  @media (max-width: 768px) {
+    .apl-grid { grid-template-columns: 1fr; }
+  }
+
+  /* ══════════════════════════════════════
+     8. O QUE NUNCA FAZER
+  ══════════════════════════════════════ */
+  .nunca { background: var(--carbon); }
+
+  .nunca-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-top: 64px;
+  }
+
+  .nunca-card {
+    padding: 24px;
+    background: var(--obsidian);
+    border: 1px solid var(--slate);
+    border-radius: 8px;
+    transition: border-color 200ms;
+  }
+  .nunca-card:hover { border-color: rgba(239,35,60,0.4); }
+
+  .nunca-x {
+    width: 32px;
+    height: 32px;
+    background: rgba(239,35,60,0.1);
+    border: 1px solid rgba(239,35,60,0.3);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--crimson);
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 16px;
+  }
+
+  .nunca-rule {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--white);
+    line-height: 1.5;
+    margin-bottom: 8px;
+  }
+
+  .nunca-why {
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  @media (max-width: 768px) {
+    .nunca-grid { grid-template-columns: 1fr; }
+  }
+
+  /* ══════════════════════════════════════
+     9. CHECKLIST CANVA
+  ══════════════════════════════════════ */
+  .checklist { background: var(--obsidian); }
+
+  .checklist-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-top: 64px;
+  }
+
+  .checklist-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 20px 24px;
+    background: var(--carbon);
+    border: 1px solid var(--slate);
+    border-radius: 8px;
+    transition: border-color 200ms;
+    cursor: pointer;
+  }
+  .checklist-item:hover { border-color: rgba(239,35,60,0.3); }
+  .checklist-item.done { border-color: rgba(239,35,60,0.25); background: rgba(239,35,60,0.04); }
+
+  .checklist-box {
+    width: 20px;
+    height: 20px;
+    border: 1.5px solid var(--slate);
+    border-radius: 4px;
+    flex-shrink: 0;
+    margin-top: 1px;
+    transition: all 200ms;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .checklist-item.done .checklist-box {
+    background: var(--crimson);
+    border-color: var(--crimson);
+  }
+  .checklist-check { display: none; color: #fff; font-size: 12px; font-weight: 700; }
+  .checklist-item.done .checklist-check { display: block; }
+
+  .checklist-text {
+    font-size: 14px;
+    color: var(--white);
+    line-height: 1.5;
+  }
+  .checklist-item.done .checklist-text {
+    color: var(--muted);
+    text-decoration: line-through;
+    text-decoration-color: rgba(239,35,60,0.4);
+  }
+
+  @media (max-width: 768px) {
+    .checklist-grid { grid-template-columns: 1fr; }
+  }
+
+  /* ══════════════════════════════════════
+     FOOTER
+  ══════════════════════════════════════ */
+  .footer {
+    background: var(--obsidian);
+    padding: 64px 0;
+    border-top: 1px solid var(--slate);
+  }
+
+  .footer-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 80px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .footer-copy {
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  .footer-version {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .footer-version-text {
+    font-size: 12px;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+  }
+
+  @media (max-width: 768px) {
+    .footer-inner { padding: 0 24px; flex-direction: column; gap: 16px; text-align: center; }
+  }
+
+  /* ══════════════════════════════════════
+     ANIMAÇÕES DE ENTRADA
+  ══════════════════════════════════════ */
+  .reveal {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+</style>
+</head>
+<body>
+
+<!-- ════════════════════════════════════════
+     NAV STICKY
+════════════════════════════════════════ -->
+<nav class="nav-sticky">
+  <div class="nav-inner">
+    <div class="nav-brand">B2G<span>.</span></div>
+    <ul class="nav-links">
+      <li><a href="#conceito">Conceito</a></li>
+      <li><a href="#cores">Cores</a></li>
+      <li><a href="#tipografia">Tipografia</a></li>
+      <li><a href="#logo">Logo</a></li>
+      <li><a href="#elementos">Elementos</a></li>
+      <li><a href="#componentes">Componentes</a></li>
+      <li><a href="#aplicacoes">Aplicações</a></li>
+    </ul>
+    <span class="nav-edition">Red Noir Edition</span>
+  </div>
+</nav>
+
+<!-- ════════════════════════════════════════
+     CAPA
+════════════════════════════════════════ -->
+<section class="cover dot-grid">
+  <div class="cover-noise"></div>
+  <div class="cover-glow"></div>
+  <div class="cover-glow-2"></div>
+
+  <div class="container cover-content">
+    <div class="cover-eyebrow">
+      <div class="cover-line"></div>
+      <span class="cover-badge">Sistema de Identidade Visual</span>
+    </div>
+
+    <div class="cover-logo">
+      <!-- Logo Símbolo SVG -->
+      <div class="logo-symbol">
+        <svg viewBox="0 0 64 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Seta esquerda < -->
+          <line x1="22" y1="4" x2="6" y2="22" stroke="white" stroke-width="4" stroke-linecap="round"/>
+          <line x1="6" y1="22" x2="22" y2="40" stroke="white" stroke-width="4" stroke-linecap="round"/>
+          <!-- Seta direita > -->
+          <line x1="42" y1="4" x2="58" y2="22" stroke="white" stroke-width="4" stroke-linecap="round"/>
+          <line x1="58" y1="22" x2="42" y2="40" stroke="white" stroke-width="4" stroke-linecap="round"/>
+          <!-- Ponto central vermelho -->
+          <circle cx="32" cy="22" r="6" fill="#EF233C"/>
+        </svg>
+      </div>
+      <div class="logo-text">
+        <span class="logo-b2g">B2G</span>
+        <span class="logo-assessoria">Assessoria</span>
+      </div>
+    </div>
+
+    <h1 class="cover-title">
+      Brand<span>Book</span><br>
+      <span style="color: var(--muted); font-size: 0.55em; font-weight: 700; letter-spacing: -0.01em;">Red Noir Edition</span>
+    </h1>
+
+    <div class="cover-meta">
+      <div class="cover-meta-item">
+        <span class="cover-meta-label">Versão</span>
+        <span class="cover-meta-value">1.0</span>
+      </div>
+      <div class="cover-meta-sep"></div>
+      <div class="cover-meta-item">
+        <span class="cover-meta-label">Território</span>
+        <span class="cover-meta-value">Institucional Premium</span>
+      </div>
+      <div class="cover-meta-sep"></div>
+      <div class="cover-meta-item">
+        <span class="cover-meta-label">Segmento</span>
+        <span class="cover-meta-value">B2G · Business to Government</span>
+      </div>
+      <div class="cover-meta-sep"></div>
+      <div class="cover-meta-item">
+        <span class="cover-meta-label">Fontes</span>
+        <span class="cover-meta-value">Manrope + Inter</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ════════════════════════════════════════
+     1. CONCEITO
+════════════════════════════════════════ -->
+<section class="conceito" id="conceito">
+  <div class="container">
+    <div class="reveal">
+      <span class="section-number">01 — Conceito</span>
+      <h2 class="section-title">DNA da Marca</h2>
+      <p class="section-subtitle">Seriedade do setor público encontra a agressividade de uma empresa de resultados.</p>
+    </div>
+
+    <div class="conceito-grid reveal">
+      <div>
+        <blockquote class="conceito-statement">
+          "Essa empresa sabe o que está fazendo. Posso confiar meu negócio a ela."
+        </blockquote>
+
+        <div class="conceito-refs">
+          <div class="conceito-ref-item">
+            <div class="conceito-ref-dot"></div>
+            <span class="conceito-ref-name">Palantir</span>
+            <span class="conceito-ref-desc">Dados & precisão</span>
+          </div>
+          <div class="conceito-ref-item">
+            <div class="conceito-ref-dot"></div>
+            <span class="conceito-ref-name">Palo Alto Networks</span>
+            <span class="conceito-ref-desc">Autoridade técnica</span>
+          </div>
+          <div class="conceito-ref-item">
+            <div class="conceito-ref-dot"></div>
+            <span class="conceito-ref-name">McKinsey Digital</span>
+            <span class="conceito-ref-desc">Consultoria premium</span>
+          </div>
+          <div class="conceito-ref-item">
+            <div class="conceito-ref-dot"></div>
+            <span class="conceito-ref-name">BlackRock Wealth</span>
+            <span class="conceito-ref-desc">Confiança institucional</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="conceito-right">
+        <div class="territory-card">
+          <div class="territory-label">Território Visual</div>
+          <p class="territory-text">Institucional premium com tensão visual controlada — onde a seriedade do setor público encontra a agressividade de uma empresa orientada a resultados.</p>
+        </div>
+        <div class="territory-card">
+          <div class="territory-label">Sensação da Marca</div>
+          <p class="territory-text">Confiança imediata, autoridade sem arrogância, precisão cirúrgica. O cliente deve sentir que está em mãos experientes desde o primeiro contato visual.</p>
+        </div>
+        <div class="territory-card">
+          <div class="territory-label">Posicionamento</div>
+          <p class="territory-text">A ponte entre o setor privado e o poder público. A única empresa que navega com igual competência nos dois mundos.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider-dot"></div>
+
+<!-- ════════════════════════════════════════
+     2. CORES
+════════════════════════════════════════ -->
+<section class="cores" id="cores">
+  <div class="container">
+    <div class="reveal">
+      <span class="section-number">02 — Cores</span>
+      <h2 class="section-title">Paleta</h2>
+      <p class="section-subtitle">Sistema cromático Red Noir — poder visual com hierarquia controlada.</p>
+    </div>
+
+    <div class="cores-grid">
+
+      <!-- Cores Primárias -->
+      <div class="reveal">
+        <div class="cores-group-title">Cores Primárias</div>
+        <div class="swatches">
+          <div class="swatch">
+            <div class="swatch-color" style="background: #EF233C;">
+              <div class="swatch-hex-overlay"><span>#EF233C</span></div>
+            </div>
+            <div class="swatch-info">
+              <div class="swatch-name">Crimson</div>
+              <div class="swatch-hex">#EF233C · rgb(239,35,60)</div>
+              <div class="swatch-use">CTAs, ênfases, elementos de ação</div>
+            </div>
+          </div>
+          <div class="swatch">
+            <div class="swatch-color" style="background: #0A0A0A; border: 1px solid #27272A;">
+              <div class="swatch-hex-overlay"><span>#0A0A0A</span></div>
+            </div>
+            <div class="swatch-info">
+              <div class="swatch-name">Obsidian</div>
+              <div class="swatch-hex">#0A0A0A · rgb(10,10,10)</div>
+              <div class="swatch-use">Background principal</div>
+            </div>
+          </div>
+          <div class="swatch">
+            <div class="swatch-color" style="background: #FFFFFF;">
+              <div class="swatch-hex-overlay"><span style="color: #111;">#FFFFFF</span></div>
+            </div>
+            <div class="swatch-info">
+              <div class="swatch-name">Pure White</div>
+              <div class="swatch-hex">#FFFFFF · rgb(255,255,255)</div>
+              <div class="swatch-use">Texto principal sobre escuro</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Cores Secundárias -->
+      <div class="reveal">
+        <div class="cores-group-title">Cores Secundárias</div>
+        <div class="swatches">
+          <div class="swatch">
+            <div class="swatch-color" style="background: #18181B;">
+              <div class="swatch-hex-overlay"><span>#18181B</span></div>
+            </div>
+            <div class="swatch-info">
+              <div class="swatch-name">Carbon</div>
+              <div class="swatch-hex">#18181B</div>
+              <div class="swatch-use">Cards, containers</div>
+            </div>
+          </div>
+          <div class="swatch">
+            <div class="swatch-color" style="background: #27272A; border: 1px solid #3F3F46;">
+              <div class="swatch-hex-overlay"><span>#27272A</span></div>
+            </div>
+            <div class="swatch-info">
+              <div class="swatch-name">Slate</div>
+              <div class="swatch-hex">#27272A</div>
+              <div class="swatch-use">Bordas, dividers, hover</div>
+            </div>
+          </div>
+          <div class="swatch">
+            <div class="swatch-color" style="background: #71717A;">
+              <div class="swatch-hex-overlay"><span>#71717A</span></div>
+            </div>
+            <div class="swatch-info">
+              <div class="swatch-name">Muted</div>
+              <div class="swatch-hex">#71717A</div>
+              <div class="swatch-use">Texto secundário, labels</div>
+            </div>
+          </div>
+          <div class="swatch">
+            <div class="swatch-color" style="background: #7F1D1D;">
+              <div class="swatch-hex-overlay"><span>#7F1D1D</span></div>
+            </div>
+            <div class="swatch-info">
+              <div class="swatch-name">Deep Red</div>
+              <div class="swatch-hex">#7F1D1D</div>
+              <div class="swatch-use">Gradientes, fundos</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Gradientes -->
+      <div class="reveal">
+        <div class="cores-group-title">Gradientes do Sistema</div>
+        <div class="gradients-grid">
+          <div class="gradient-card">
+            <div class="gradient-preview" style="background: linear-gradient(135deg, #0A0A0A, #1A0505, #0A0A0A);"></div>
+            <div class="gradient-info">
+              <div class="gradient-name">Gradient 01</div>
+              <div class="gradient-desc">Hero Background · 135deg</div>
+            </div>
+          </div>
+          <div class="gradient-card">
+            <div class="gradient-preview" style="background: linear-gradient(90deg, #EF233C, #B91C1C);"></div>
+            <div class="gradient-info">
+              <div class="gradient-name">Gradient 02</div>
+              <div class="gradient-desc">CTA Glow · 90deg</div>
+            </div>
+          </div>
+          <div class="gradient-card">
+            <div class="gradient-preview" style="background: linear-gradient(180deg, #18181B, #27272A);"></div>
+            <div class="gradient-info">
+              <div class="gradient-name">Gradient 03</div>
+              <div class="gradient-desc">Surface Premium · 180deg</div>
+            </div>
+          </div>
+          <div class="gradient-card">
+            <div class="gradient-preview" style="background: linear-gradient(90deg, transparent, #EF233C, transparent);"></div>
+            <div class="gradient-info">
+              <div class="gradient-name">Gradient 04</div>
+              <div class="gradient-desc">Borda Accent · 90deg</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div class="divider-dot"></div>
+
+<!-- ════════════════════════════════════════
+     3. TIPOGRAFIA
+════════════════════════════════════════ -->
+<section class="tipografia" id="tipografia">
+  <div class="container">
+    <div class="reveal">
+      <span class="section-number">03 — Tipografia</span>
+      <h2 class="section-title">Sistema Tipográfico</h2>
+      <p class="section-subtitle">Duas famílias com papéis distintos — Manrope para impacto, Inter para clareza.</p>
+    </div>
+
+    <div class="tipo-grid reveal">
+      <div class="font-card">
+        <div class="font-tag">DISPLAY</div>
+        <div class="font-display-name">Manrope</div>
+        <div class="font-specimen" style="font-family:'Manrope',sans-serif; font-weight:800; font-size:56px; color:var(--white);">
+          Aa
+        </div>
+        <div style="font-family:'Manrope',sans-serif; font-weight:700; color:var(--white); font-size:22px; margin-bottom:16px; line-height:1.2;">
+          Resultados que<br>transformam negócios
+        </div>
+        <div class="font-source">
+          <div>Fonte: <span>Google Fonts · Gratuita</span></div>
+          <div>Pesos: <span>700 Bold · 800 ExtraBold</span></div>
+          <div>Uso: <span>H1, H2, H3, Logo, Stats</span></div>
+        </div>
+      </div>
+
+      <div class="font-card">
+        <div class="font-tag">CORPO</div>
+        <div class="font-display-name">Inter</div>
+        <div class="font-specimen" style="font-family:'Inter',sans-serif; font-weight:400; font-size:56px; color:var(--white);">
+          Aa
+        </div>
+        <div style="font-family:'Inter',sans-serif; font-weight:400; color:var(--muted); font-size:15px; margin-bottom:16px; line-height:1.65;">
+          Navegamos com precisão entre o setor privado e o poder público, entregando resultados concretos para sua empresa.
+        </div>
+        <div class="font-source">
+          <div>Fonte: <span>Google Fonts · Gratuita</span></div>
+          <div>Pesos: <span>400 Regular · 500 Medium · 600 SemiBold</span></div>
+          <div>Uso: <span>Body, Labels, UI, Captions</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Hierarquia -->
+    <div class="reveal">
+      <div style="margin-bottom: 24px;">
+        <span class="label">Hierarquia de Tamanhos</span>
+      </div>
+      <div style="overflow-x: auto; border-radius: 8px; border: 1px solid var(--slate);">
+        <table class="hierarquia-table">
+          <thead>
+            <tr>
+              <th>Nível</th>
+              <th>Peso</th>
+              <th>Desktop</th>
+              <th>Preview</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="hier-level">H1 — Hero</span><br><span class="hier-font">Manrope</span></td>
+              <td><span class="hier-weight">800</span></td>
+              <td><span class="hier-size">64–80px</span></td>
+              <td><span class="hier-preview-h1">B2G</span></td>
+            </tr>
+            <tr>
+              <td><span class="hier-level">H2 — Section</span><br><span class="hier-font">Manrope</span></td>
+              <td><span class="hier-weight">700</span></td>
+              <td><span class="hier-size">48px</span></td>
+              <td><span class="hier-preview-h2">Assessoria</span></td>
+            </tr>
+            <tr>
+              <td><span class="hier-level">H3 — Card</span><br><span class="hier-font">Manrope</span></td>
+              <td><span class="hier-weight">700</span></td>
+              <td><span class="hier-size">32px</span></td>
+              <td><span class="hier-preview-h3">Solução</span></td>
+            </tr>
+            <tr>
+              <td><span class="hier-level">H4 — Label</span><br><span class="hier-font">Inter</span></td>
+              <td><span class="hier-weight">600</span></td>
+              <td><span class="hier-size">14px</span></td>
+              <td><span class="hier-preview-h4">Categoria</span></td>
+            </tr>
+            <tr>
+              <td><span class="hier-level">Body Large</span><br><span class="hier-font">Inter</span></td>
+              <td><span class="hier-weight">400</span></td>
+              <td><span class="hier-size">18px</span></td>
+              <td><span class="hier-preview-body-lg">Texto de destaque</span></td>
+            </tr>
+            <tr>
+              <td><span class="hier-level">Body</span><br><span class="hier-font">Inter</span></td>
+              <td><span class="hier-weight">400</span></td>
+              <td><span class="hier-size">16px</span></td>
+              <td><span class="hier-preview-body">Texto padrão de conteúdo</span></td>
+            </tr>
+            <tr>
+              <td><span class="hier-level">Caption</span><br><span class="hier-font">Inter</span></td>
+              <td><span class="hier-weight">400</span></td>
+              <td><span class="hier-size">13px</span></td>
+              <td><span class="hier-preview-caption">Legenda e metadado</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<div class="divider-dot"></div>
+
+<!-- ════════════════════════════════════════
+     4. LOGO
+════════════════════════════════════════ -->
+<section class="logo-section" id="logo">
+  <div class="container">
+    <div class="reveal">
+      <span class="section-number">04 — Logo</span>
+      <h2 class="section-title">Sistema de Logo</h2>
+      <p class="section-subtitle">Quatro variações para todos os contextos — do digital ao impresso.</p>
+    </div>
+
+    <div class="logo-variations reveal">
+
+      <!-- Versão 1: Horizontal -->
+      <div class="logo-var-card">
+        <div class="logo-var-preview">
+          <div class="logo-horizontal">
+            <svg width="48" height="33" viewBox="0 0 64 44" fill="none">
+              <line x1="22" y1="4" x2="6" y2="22" stroke="white" stroke-width="4" stroke-linecap="round"/>
+              <line x1="6" y1="22" x2="22" y2="40" stroke="white" stroke-width="4" stroke-linecap="round"/>
+              <line x1="42" y1="4" x2="58" y2="22" stroke="white" stroke-width="4" stroke-linecap="round"/>
+              <line x1="58" y1="22" x2="42" y2="40" stroke="white" stroke-width="4" stroke-linecap="round"/>
+              <circle cx="32" cy="22" r="6" fill="#EF233C"/>
+            </svg>
+            <div>
+              <div style="font-family:'Manrope',sans-serif;font-weight:800;font-size:24px;letter-spacing:-0.02em;color:#fff;line-height:1;">B2G</div>
+              <div style="font-family:'Inter',sans-serif;font-weight:600;font-size:8px;text-transform:uppercase;letter-spacing:0.08em;color:#71717A;">Assessoria</div>
+            </div>
+          </div>
+        </div>
+        <div class="logo-var-info">
+          <div class="logo-var-num">Versão 01</div>
+          <div class="logo-var-name">Horizontal</div>
+          <div class="logo-var-use">Uso padrão — header, assinaturas, documentos</div>
+        </div>
+      </div>
+
+      <!-- Versão 2: Vertical -->
+      <div class="logo-var-card">
+        <div class="logo-var-preview">
+          <div class="logo-vertical-layout">
+            <svg width="40" height="27" viewBox="0 0 64 44" fill="none">
+              <line x1="22" y1="4" x2="6" y2="22" stroke="white" stroke-width="4" stroke-linecap="round"/>
+              <line x1="6" y1="22" x2="22" y2="40" stroke="white" stroke-width="4" stroke-linecap="round"/>
+              <line x1="42" y1="4" x2="58" y2="22" stroke="white" stroke-width="4" stroke-linecap="round"/>
+              <line x1="58" y1="22" x2="42" y2="40" stroke="white" stroke-width="4" stroke-linecap="round"/>
+              <circle cx="32" cy="22" r="6" fill="#EF233C"/>
+            </svg>
+            <div style="font-family:'Manrope',sans-serif;font-weight:800;font-size:20px;letter-spacing:-0.02em;color:#fff;line-height:1;">B2G</div>
+            <div style="font-family:'Inter',sans-serif;font-weight:600;font-size:7px;text-transform:uppercase;letter-spacing:0.08em;color:#71717A;">Assessoria</div>
+          </div>
+        </div>
+        <div class="logo-var-info">
+          <div class="logo-var-num">Versão 02</div>
+          <div class="logo-var-name">Vertical</div>
+          <div class="logo-var-use">Redes sociais, perfil, avatar quadrado</div>
+        </div>
+      </div>
+
+      <!-- Versão 3: Símbolo isolado -->
+      <div class="logo-var-card">
+        <div class="logo-var-preview">
+          <div style="width:60px;height:60px;background:#0A0A0A;border:1px solid #27272A;border-radius:12px;display:flex;align-items:center;justify-content:center;">
+            <svg width="36" height="25" viewBox="0 0 64 44" fill="none">
+              <line x1="22" y1="4" x2="6" y2="22" stroke="white" stroke-width="4" stroke-linecap="round"/>
+              <line x1="6" y1="22" x2="22" y2="40" stroke="white" stroke-width="4" stroke-linecap="round"/>
+              <line x1="42" y1="4" x2="58" y2="22" stroke="white" stroke-width="4" stroke-linecap="round"/>
+              <line x1="58" y1="22" x2="42" y2="40" stroke="white" stroke-width="4" stroke-linecap="round"/>
+              <circle cx="32" cy="22" r="6" fill="#EF233C"/>
+            </svg>
+          </div>
+        </div>
+        <div class="logo-var-info">
+          <div class="logo-var-num">Versão 03</div>
+          <div class="logo-var-name">Símbolo Isolado</div>
+          <div class="logo-var-use">Favicon, ícone de app, watermark</div>
+        </div>
+      </div>
+
+      <!-- Versão 4: Monocromático -->
+      <div class="logo-var-card">
+        <div class="logo-var-preview light-bg">
+          <div class="logo-horizontal">
+            <svg width="40" height="27" viewBox="0 0 64 44" fill="none">
+              <line x1="22" y1="4" x2="6" y2="22" stroke="#0A0A0A" stroke-width="4" stroke-linecap="round"/>
+              <line x1="6" y1="22" x2="22" y2="40" stroke="#0A0A0A" stroke-width="4" stroke-linecap="round"/>
+              <line x1="42" y1="4" x2="58" y2="22" stroke="#0A0A0A" stroke-width="4" stroke-linecap="round"/>
+              <line x1="58" y1="22" x2="42" y2="40" stroke="#0A0A0A" stroke-width="4" stroke-linecap="round"/>
+              <circle cx="32" cy="22" r="6" fill="#0A0A0A"/>
+            </svg>
+            <div>
+              <div style="font-family:'Manrope',sans-serif;font-weight:800;font-size:20px;letter-spacing:-0.02em;color:#0A0A0A;line-height:1;">B2G</div>
+              <div style="font-family:'Inter',sans-serif;font-weight:600;font-size:7px;text-transform:uppercase;letter-spacing:0.08em;color:#71717A;">Assessoria</div>
+            </div>
+          </div>
+        </div>
+        <div class="logo-var-info">
+          <div class="logo-var-num">Versão 04</div>
+          <div class="logo-var-name">Monocromático</div>
+          <div class="logo-var-use">Documentos oficiais, carimbos, impressão</div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Clear Space -->
+    <div class="reveal" style="margin-top: 48px;">
+      <div style="margin-bottom: 24px;">
+        <span class="label">Área de Proteção (Clear Space)</span>
+      </div>
+      <div class="clear-space-demo">
+        <div style="position:relative; padding: 32px;">
+          <div style="position:absolute;inset:0;border:1px dashed rgba(239,35,60,0.3);border-radius:4px;pointer-events:none;"></div>
+          <div class="logo-horizontal">
+            <svg width="48" height="33" viewBox="0 0 64 44" fill="none">
+              <line x1="22" y1="4" x2="6" y2="22" stroke="white" stroke-width="4" stroke-linecap="round"/>
+              <line x1="6" y1="22" x2="22" y2="40" stroke="white" stroke-width="4" stroke-linecap="round"/>
+              <line x1="42" y1="4" x2="58" y2="22" stroke="white" stroke-width="4" stroke-linecap="round"/>
+              <line x1="58" y1="22" x2="42" y2="40" stroke="white" stroke-width="4" stroke-linecap="round"/>
+              <circle cx="32" cy="22" r="6" fill="#EF233C"/>
+            </svg>
+            <div>
+              <div style="font-family:'Manrope',sans-serif;font-weight:800;font-size:24px;letter-spacing:-0.02em;color:#fff;line-height:1;">B2G</div>
+              <div style="font-family:'Inter',sans-serif;font-weight:600;font-size:8px;text-transform:uppercase;letter-spacing:0.08em;color:#71717A;">Assessoria</div>
+            </div>
+          </div>
+          <div style="position:absolute;bottom:-28px;left:50%;transform:translateX(-50%);font-size:11px;color:rgba(239,35,60,0.6);white-space:nowrap;">← zona livre = altura da letra "B" →</div>
+        </div>
+        <div style="max-width:280px;">
+          <p style="font-size:13px;color:var(--muted);line-height:1.7;">Manter área livre equivalente à altura da letra "B" em todos os lados do logo. Nenhum elemento gráfico ou texto deve invadir essa zona de proteção.</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<div class="divider-dot"></div>
+
+<!-- ════════════════════════════════════════
+     5. ELEMENTOS GRÁFICOS
+════════════════════════════════════════ -->
+<section class="elementos" id="elementos">
+  <div class="container">
+    <div class="reveal">
+      <span class="section-number">05 — Elementos</span>
+      <h2 class="section-title">Sistema Gráfico</h2>
+      <p class="section-subtitle">Elementos modulares que criam consistência e profundidade visual em toda a marca.</p>
+    </div>
+
+    <div class="elementos-grid">
+
+      <div class="elem-card reveal">
+        <div class="elem-card-title">Grid de Fundo</div>
+        <div class="elem-preview">
+          <div class="grid-texture-demo">Textura dot grid</div>
+        </div>
+        <div class="elem-desc">Dot grid 1px, espaçamento 24px, opacidade 4%. Usado em seções hero e CTAs para adicionar profundidade sem competir com o conteúdo.</div>
+      </div>
+
+      <div class="elem-card reveal">
+        <div class="elem-card-title">Divisores de Seção</div>
+        <div class="elem-preview" style="flex-direction:column; gap:24px; width:100%;">
+          <div>
+            <div style="font-size:11px;color:var(--muted);margin-bottom:10px;text-transform:uppercase;letter-spacing:0.08em;">Tipo A — Linha simples</div>
+            <div class="div-demo-a"></div>
+          </div>
+          <div>
+            <div style="font-size:11px;color:var(--muted);margin-bottom:10px;text-transform:uppercase;letter-spacing:0.08em;">Tipo B — Com ponto central</div>
+            <div class="div-demo-b"></div>
+          </div>
+        </div>
+        <div class="elem-desc">Gradiente horizontal transparent→crimson→transparent. Tipo B adiciona círculo de 6px no ponto central para seções de destaque.</div>
+      </div>
+
+      <div class="elem-card reveal">
+        <div class="elem-card-title">Ícones (Lucide)</div>
+        <div class="elem-preview">
+          <div class="icons-demo">
+            <!-- SVG icons inline replicando Lucide style -->
+            <div class="icon-item">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9,22 9,12 15,12 15,22"/></svg>
+            </div>
+            <div class="icon-item">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+            </div>
+            <div class="icon-item">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+            </div>
+            <div class="icon-item">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12,6 12,12 16,14"/></svg>
+            </div>
+            <div class="icon-item">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.99 15 19.79 19.79 0 0 1 1.99 6.18 2 2 0 0 1 3.96 4h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 11.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 18z"/></svg>
+            </div>
+            <div class="icon-item">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            </div>
+          </div>
+        </div>
+        <div class="elem-desc">Lucide Icons · stroke 1.5px · cor padrão #71717A · cor hover/ativa #EF233C · tamanho 20px inline / 24px cards / 40px features.</div>
+      </div>
+
+      <div class="elem-card premium reveal">
+        <div class="elem-card-title">Efeito Glow (uso controlado)</div>
+        <div class="elem-preview">
+          <div class="glow-demo-btn">→ Agendar diagnóstico</div>
+        </div>
+        <div class="elem-desc">Glow vermelho exclusivo para CTAs e hero. Máximo 2 elementos com glow por tela. box-shadow: 0 0 60px rgba(239,35,60,0.3), 0 0 120px rgba(239,35,60,0.1).</div>
+      </div>
+
+      <div class="elem-card reveal">
+        <div class="elem-card-title">Card Padrão</div>
+        <div class="elem-preview">
+          <div style="width:100%;padding:20px;background:var(--obsidian);border:1px solid var(--slate);border-radius:8px;transition:border-color 200ms;" onmouseover="this.style.borderColor='#EF233C'" onmouseout="this.style.borderColor='#27272A'">
+            <div style="font-size:10px;color:var(--crimson);font-weight:600;text-transform:uppercase;letter-spacing:0.08em;margin-bottom:8px;">Feature</div>
+            <div style="font-family:'Manrope',sans-serif;font-weight:700;font-size:15px;color:var(--white);margin-bottom:6px;">Título do card</div>
+            <div style="font-size:12px;color:var(--muted);line-height:1.5;">Descrição breve do conteúdo do card com texto de exemplo.</div>
+          </div>
+        </div>
+        <div class="elem-desc">border 1px #27272A · bg #18181B · radius 8px · padding 32px · hover: border → crimson em 200ms.</div>
+      </div>
+
+      <div class="elem-card reveal" style="background: var(--obsidian); box-shadow: 0 0 40px rgba(239,35,60,0.15); border-color: rgba(239,35,60,0.2);">
+        <div class="elem-card-title">Card Premium</div>
+        <div class="elem-preview">
+          <div style="width:100%;padding:20px;background:var(--carbon);border:1px solid rgba(239,35,60,0.2);border-radius:8px;box-shadow:0 0 40px rgba(239,35,60,0.15);">
+            <div style="font-size:10px;color:var(--crimson);font-weight:600;text-transform:uppercase;letter-spacing:0.08em;margin-bottom:8px;">Destaque</div>
+            <div style="font-family:'Manrope',sans-serif;font-weight:700;font-size:15px;color:var(--white);margin-bottom:6px;">Card em destaque</div>
+            <div style="font-size:12px;color:var(--muted);line-height:1.5;">Variação premium com glow vermelho ambiente.</div>
+          </div>
+        </div>
+        <div class="elem-desc">Adiciona box-shadow: 0 0 40px rgba(239,35,60,0.15) e border-color rgba(239,35,60,0.2). Reservado para elementos de destaque máximo.</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div class="divider-dot"></div>
+
+<!-- ════════════════════════════════════════
+     6. COMPONENTES UI
+════════════════════════════════════════ -->
+<section class="componentes" id="componentes">
+  <div class="container">
+    <div class="reveal">
+      <span class="section-number">06 — Componentes</span>
+      <h2 class="section-title">UI Kit</h2>
+      <p class="section-subtitle">Componentes funcionais com especificações completas de implementação.</p>
+    </div>
+
+    <div class="comp-grid">
+
+      <!-- Botões -->
+      <div class="comp-card reveal">
+        <div class="comp-card-title">Botões</div>
+        <div class="comp-preview">
+          <div>
+            <div style="font-size:11px;color:var(--muted);margin-bottom:10px;text-transform:uppercase;letter-spacing:0.06em;">Primário (CTA)</div>
+            <button class="btn-primary">→ Agendar diagnóstico gratuito</button>
+          </div>
+          <div>
+            <div style="font-size:11px;color:var(--muted);margin-bottom:10px;text-transform:uppercase;letter-spacing:0.06em;">Secundário (Ghost)</div>
+            <button class="btn-secondary">→ Conhecer serviços</button>
+          </div>
+        </div>
+        <div class="comp-spec">
+          <strong>Primário:</strong> bg #EF233C · Inter 600 15px · padding 14/28px · radius 6px<br>
+          <strong>Hover:</strong> bg #DC1F35 + glow vermelho · 200ms<br>
+          <strong>Secundário:</strong> border #27272A · hover: border+text → crimson
+        </div>
+      </div>
+
+      <!-- Badges -->
+      <div class="comp-card reveal">
+        <div class="comp-card-title">Badges & Tags</div>
+        <div class="comp-preview">
+          <div class="badge-demo">
+            <span class="badge">Para PMEs</span>
+            <span class="badge">13 anos de experiência</span>
+            <span class="badge">Resultado comprovado</span>
+            <span class="badge">B2G</span>
+          </div>
+        </div>
+        <div class="comp-spec">
+          <strong>Background:</strong> rgba(239,35,60,0.1)<br>
+          <strong>Border:</strong> 1px rgba(239,35,60,0.3)<br>
+          <strong>Text:</strong> #EF233C · Inter 600 · 12px uppercase<br>
+          <strong>Padding:</strong> 4px 12px · radius 100px (pill)
+        </div>
+      </div>
+
+      <!-- Stats -->
+      <div class="comp-card reveal">
+        <div class="comp-card-title">Números de Destaque</div>
+        <div class="comp-preview">
+          <div class="stat-row">
+            <div class="stat-item">
+              <div class="stat-num">13<span>+</span></div>
+              <div class="stat-line"></div>
+              <div class="stat-label">Anos de atuação</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-num">R$<span style="font-size:0.65em;">2M+</span></div>
+              <div class="stat-line"></div>
+              <div class="stat-label">Em contratos públicos</div>
+            </div>
+          </div>
+        </div>
+        <div class="comp-spec">
+          <strong>Número:</strong> Manrope 800 · 56px · white<br>
+          <strong>Label:</strong> Inter 400 · 14px · muted · uppercase<br>
+          <strong>Linha:</strong> 2px crimson · 32px largura
+        </div>
+      </div>
+
+      <!-- Seção hero preview mini -->
+      <div class="comp-card reveal">
+        <div class="comp-card-title">Layout de Seção</div>
+        <div class="comp-preview">
+          <div style="background:var(--obsidian);border-radius:8px;overflow:hidden;border:1px solid var(--slate);">
+            <div style="padding:20px;background:linear-gradient(135deg,#0A0A0A,#1A0505,#0A0A0A);background-image:radial-gradient(circle,rgba(255,255,255,0.04) 1px,transparent 1px);background-size:24px 24px;border-bottom:1px solid var(--slate);">
+              <div style="font-size:9px;color:var(--crimson);font-weight:600;text-transform:uppercase;letter-spacing:0.1em;margin-bottom:6px;">Hero</div>
+              <div style="background:linear-gradient(135deg,#0A0A0A,#1A0505,#0A0A0A);padding:4px;border-radius:3px;display:inline-block;"><span style="font-size:8px;color:rgba(255,255,255,0.4);">dot grid bg</span></div>
+            </div>
+            <div style="padding:20px;background:#18181B;border-bottom:1px solid var(--slate);">
+              <div style="font-size:9px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:0.1em;">Problema / Carbon</div>
+            </div>
+            <div style="padding:20px;background:var(--obsidian);border-bottom:1px solid var(--slate);">
+              <div style="font-size:9px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:0.1em;">Solução / Obsidian</div>
+            </div>
+            <div style="padding:20px;background:#18181B;">
+              <div style="font-size:9px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:0.1em;">Processo / Carbon</div>
+            </div>
+          </div>
+        </div>
+        <div class="comp-spec">
+          <strong>Max-width:</strong> 1200px · padding 80px desktop<br>
+          <strong>Entre seções:</strong> 120px desktop / 80px mobile<br>
+          <strong>Alternância:</strong> Obsidian ↔ Carbon entre seções
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div class="divider-dot"></div>
+
+<!-- ════════════════════════════════════════
+     7. APLICAÇÕES
+════════════════════════════════════════ -->
+<section class="aplicacoes" id="aplicacoes">
+  <div class="container">
+    <div class="reveal">
+      <span class="section-number">07 — Aplicações</span>
+      <h2 class="section-title">Formatos & Mídias</h2>
+      <p class="section-subtitle">Como a identidade se aplica nos principais pontos de contato da marca.</p>
+    </div>
+
+    <div class="apl-grid">
+
+      <!-- LP Mockup -->
+      <div class="apl-card reveal">
+        <div class="apl-card-header">
+          <span class="apl-card-title">Landing Page</span>
+          <span class="apl-card-size">Desktop · max-width 1200px</span>
+        </div>
+        <div class="apl-card-body">
+          <div class="lp-mockup">
+            <div class="lp-section-hero">
+              <div class="lp-hero-badge">Business to Government</div>
+              <div class="lp-hero-h1">Sua empresa<br><span>no governo</span>.</div>
+              <p class="lp-hero-p">Assessoria especializada para empresas que querem conquistar contratos públicos com segurança e eficiência.</p>
+              <div class="lp-hero-cta">→ Agendar diagnóstico gratuito</div>
+            </div>
+            <div class="lp-section-problema">
+              <div class="lp-mini-label">O problema</div>
+              <div class="lp-mini-h2">Por que poucas empresas vencem licitações?</div>
+              <div class="lp-mini-cards">
+                <div class="lp-mini-card">
+                  <div class="lp-mini-card-icon">
+                    <svg width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="#EF233C" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+                  </div>
+                  <div class="lp-mini-card-text">Documentação incorreta ou incompleta</div>
+                </div>
+                <div class="lp-mini-card">
+                  <div class="lp-mini-card-icon">
+                    <svg width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="#EF233C" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+                  </div>
+                  <div class="lp-mini-card-text">Falta de conhecimento técnico</div>
+                </div>
+                <div class="lp-mini-card">
+                  <div class="lp-mini-card-icon">
+                    <svg width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="#EF233C" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+                  </div>
+                  <div class="lp-mini-card-text">Sem assessoria especializada</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="apl-section-colors">
+            <div class="apl-colors-label">Estrutura de cores por seção</div>
+            <div class="apl-colors-list">
+              <div class="apl-color-row"><div class="apl-color-dot" style="background:#0A0A0A;border:1px solid #27272A;"></div> Hero — Obsidian #0A0A0A + dot grid</div>
+              <div class="apl-color-row"><div class="apl-color-dot" style="background:#18181B;"></div> Problema — Carbon #18181B</div>
+              <div class="apl-color-row"><div class="apl-color-dot" style="background:#0A0A0A;border:1px solid #27272A;"></div> Solução — Obsidian #0A0A0A</div>
+              <div class="apl-color-row"><div class="apl-color-dot" style="background:#18181B;"></div> Processo — Carbon #18181B</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Redes Sociais -->
+      <div class="apl-card reveal">
+        <div class="apl-card-header">
+          <span class="apl-card-title">Redes Sociais</span>
+          <span class="apl-card-size">Stories 1080×1920 · Post 1080×1080</span>
+        </div>
+        <div class="apl-card-body">
+          <div style="display:flex;gap:32px;align-items:flex-start;justify-content:center;flex-wrap:wrap;">
+
+            <!-- Story -->
+            <div>
+              <div style="font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:12px;text-align:center;">Story</div>
+              <div class="story-mockup">
+                <div class="story-logo">
+                  <svg width="24" height="17" viewBox="0 0 64 44" fill="none">
+                    <line x1="22" y1="4" x2="6" y2="22" stroke="white" stroke-width="4" stroke-linecap="round"/>
+                    <line x1="6" y1="22" x2="22" y2="40" stroke="white" stroke-width="4" stroke-linecap="round"/>
+                    <line x1="42" y1="4" x2="58" y2="22" stroke="white" stroke-width="4" stroke-linecap="round"/>
+                    <line x1="58" y1="22" x2="42" y2="40" stroke="white" stroke-width="4" stroke-linecap="round"/>
+                    <circle cx="32" cy="22" r="6" fill="#EF233C"/>
+                  </svg>
+                </div>
+                <div class="story-center-content">
+                  <div class="story-headline">Sua empresa<br>no <span>governo</span>.</div>
+                  <div class="story-subtext">Assessoria especializada em licitações e contratos públicos.</div>
+                </div>
+                <div class="story-cta">
+                  <div class="story-cta-badge">Link na bio ↑</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Post -->
+            <div>
+              <div style="font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:12px;text-align:center;">Post Feed</div>
+              <div class="post-mockup">
+                <div class="post-mini-label">Dica B2G</div>
+                <div class="post-mini-title">3 erros que<br>reprovam sua<br><span>licitação</span>.</div>
+                <div class="post-mini-body">Evite esses erros e aumente suas chances de aprovação.</div>
+              </div>
+            </div>
+
+          </div>
+
+          <div class="apl-section-colors" style="margin-top:24px;">
+            <div class="apl-colors-label">Regras para redes</div>
+            <div style="display:flex;flex-direction:column;gap:8px;">
+              <div style="font-size:12px;color:var(--muted);display:flex;gap:8px;align-items:flex-start;"><span style="color:var(--crimson);font-weight:700;">→</span> Logo símbolo isolado no canto superior esquerdo</div>
+              <div style="font-size:12px;color:var(--muted);display:flex;gap:8px;align-items:flex-start;"><span style="color:var(--crimson);font-weight:700;">→</span> Headline máximo 5 palavras em Manrope 800</div>
+              <div style="font-size:12px;color:var(--muted);display:flex;gap:8px;align-items:flex-start;"><span style="color:var(--crimson);font-weight:700;">→</span> Posts: linha vermelha 3px na borda inferior</div>
+              <div style="font-size:12px;color:var(--muted);display:flex;gap:8px;align-items:flex-start;"><span style="color:var(--crimson);font-weight:700;">→</span> Grid alternando Obsidian e Carbon</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div class="divider-dot"></div>
+
+<!-- ════════════════════════════════════════
+     8. O QUE NUNCA FAZER
+════════════════════════════════════════ -->
+<section class="nunca" id="nunca">
+  <div class="container">
+    <div class="reveal">
+      <span class="section-number">08 — Restrições</span>
+      <h2 class="section-title">O Que Nunca Fazer</h2>
+      <p class="section-subtitle">Proibições que preservam o posicionamento premium da marca.</p>
+    </div>
+
+    <div class="nunca-grid">
+      <div class="nunca-card reveal">
+        <div class="nunca-x">✗</div>
+        <div class="nunca-rule">Fundo branco com vermelho</div>
+        <div class="nunca-why">Destrói o posicionamento premium. A identidade funciona apenas sobre fundos escuros.</div>
+      </div>
+      <div class="nunca-card reveal">
+        <div class="nunca-x">✗</div>
+        <div class="nunca-rule">Mais de 2 fontes além de Manrope e Inter</div>
+        <div class="nunca-why">O sistema funciona com exatamente duas famílias tipográficas. Terceiras fontes quebram a coerência.</div>
+      </div>
+      <div class="nunca-card reveal">
+        <div class="nunca-x">✗</div>
+        <div class="nunca-rule">Gradientes coloridos (arco-íris, dourado, roxo)</div>
+        <div class="nunca-why">O sistema usa apenas gradientes dentro do espectro escuro e vermelho. Outros criam conflito visual.</div>
+      </div>
+      <div class="nunca-card reveal">
+        <div class="nunca-x">✗</div>
+        <div class="nunca-rule">Centralizar headlines com mais de 3 linhas</div>
+        <div class="nunca-why">Texto centralizado em blocos longos prejudica legibilidade e parece amador no contexto premium.</div>
+      </div>
+      <div class="nunca-card reveal">
+        <div class="nunca-x">✗</div>
+        <div class="nunca-rule">Mais de 2 elementos com glow por tela</div>
+        <div class="nunca-why">O glow perde impacto quando é usado em excesso. Reservar apenas para CTAs e elementos hero.</div>
+      </div>
+      <div class="nunca-card reveal">
+        <div class="nunca-x">✗</div>
+        <div class="nunca-rule">Distorcer ou esticar o logo</div>
+        <div class="nunca-why">Nunca alterar as proporções originais. Sempre manter o ratio do logo intacto em qualquer aplicação.</div>
+      </div>
+      <div class="nunca-card reveal">
+        <div class="nunca-x">✗</div>
+        <div class="nunca-rule">Vermelho em texto de corpo</div>
+        <div class="nunca-why">Crimson é reservado para ênfases e CTAs. No body text compromete legibilidade e dilui o impacto do vermelho.</div>
+      </div>
+      <div class="nunca-card reveal">
+        <div class="nunca-x">✗</div>
+        <div class="nunca-rule">Texto sobre glow sem contraste 4.5:1</div>
+        <div class="nunca-why">Acessibilidade mínima de contraste WCAG deve ser mantida em todos os contextos. Usar off-white #F4F4F5 sobre vermelho.</div>
+      </div>
+      <div class="nunca-card reveal">
+        <div class="nunca-x">✗</div>
+        <div class="nunca-rule">Animações com mais de 300ms</div>
+        <div class="nunca-why">Animações longas parecem pesadas e amadores. O sistema usa 200ms para transições e máximo 300ms para entradas.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider-dot"></div>
+
+<!-- ════════════════════════════════════════
+     9. CHECKLIST CANVA
+════════════════════════════════════════ -->
+<section class="checklist" id="checklist">
+  <div class="container">
+    <div class="reveal">
+      <span class="section-number">09 — Implementação</span>
+      <h2 class="section-title">Checklist Canva Pro</h2>
+      <p class="section-subtitle">Etapas para montar o kit de marca completo no Canva Pro.</p>
+    </div>
+
+    <div class="checklist-grid reveal" id="checklist-container">
+      <div class="checklist-item" onclick="toggleCheck(this)">
+        <div class="checklist-box"><span class="checklist-check">✓</span></div>
+        <div class="checklist-text">Criar paleta de cores customizada com os 7 códigos hex</div>
+      </div>
+      <div class="checklist-item" onclick="toggleCheck(this)">
+        <div class="checklist-box"><span class="checklist-check">✓</span></div>
+        <div class="checklist-text">Fazer upload das fontes Manrope e Inter no Canva Pro</div>
+      </div>
+      <div class="checklist-item" onclick="toggleCheck(this)">
+        <div class="checklist-box"><span class="checklist-check">✓</span></div>
+        <div class="checklist-text">Criar estilos de texto salvos: H1, H2, H3, Body, Label</div>
+      </div>
+      <div class="checklist-item" onclick="toggleCheck(this)">
+        <div class="checklist-box"><span class="checklist-check">✓</span></div>
+        <div class="checklist-text">Criar kit de marca com logo nas 4 variações</div>
+      </div>
+      <div class="checklist-item" onclick="toggleCheck(this)">
+        <div class="checklist-box"><span class="checklist-check">✓</span></div>
+        <div class="checklist-text">Salvar gradientes como backgrounds reutilizáveis</div>
+      </div>
+      <div class="checklist-item" onclick="toggleCheck(this)">
+        <div class="checklist-box"><span class="checklist-check">✓</span></div>
+        <div class="checklist-text">Criar template de card com bordas manuais via retângulos 1px</div>
+      </div>
+      <div class="checklist-item" onclick="toggleCheck(this)">
+        <div class="checklist-box"><span class="checklist-check">✓</span></div>
+        <div class="checklist-text">Criar biblioteca de ícones Lucide como elementos PNG exportados</div>
+      </div>
+      <div class="checklist-item" onclick="toggleCheck(this)">
+        <div class="checklist-box"><span class="checklist-check">✓</span></div>
+        <div class="checklist-text">Salvar paleta de fundos: Obsidian, Carbon, Slate como swatches</div>
+      </div>
+    </div>
+
+    <div style="margin-top:48px;padding:32px;background:var(--carbon);border:1px solid var(--slate);border-radius:8px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:24px;" class="reveal">
+      <div>
+        <div class="label" style="margin-bottom:8px;">Progresso do Kit de Marca</div>
+        <div style="font-family:'Manrope',sans-serif;font-weight:800;font-size:40px;color:var(--white);line-height:1;" id="progress-num">0<span style="color:var(--crimson);">/8</span></div>
+      </div>
+      <div style="flex:1;max-width:400px;">
+        <div style="height:4px;background:var(--slate);border-radius:2px;overflow:hidden;">
+          <div id="progress-bar" style="height:100%;width:0%;background:var(--grad-cta);border-radius:2px;transition:width 300ms ease;"></div>
+        </div>
+        <div style="margin-top:8px;font-size:12px;color:var(--muted);">Clique nos itens acima para marcar como concluído</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════
+     FOOTER
+════════════════════════════════════════ -->
+<div class="divider"></div>
+<footer class="footer">
+  <div class="footer-inner">
+    <div>
+      <div style="display:flex;align-items:center;gap:12px;margin-bottom:8px;">
+        <svg width="28" height="20" viewBox="0 0 64 44" fill="none">
+          <line x1="22" y1="4" x2="6" y2="22" stroke="white" stroke-width="4" stroke-linecap="round"/>
+          <line x1="6" y1="22" x2="22" y2="40" stroke="white" stroke-width="4" stroke-linecap="round"/>
+          <line x1="42" y1="4" x2="58" y2="22" stroke="white" stroke-width="4" stroke-linecap="round"/>
+          <line x1="58" y1="22" x2="42" y2="40" stroke="white" stroke-width="4" stroke-linecap="round"/>
+          <circle cx="32" cy="22" r="6" fill="#EF233C"/>
+        </svg>
+        <span style="font-family:'Manrope',sans-serif;font-weight:800;font-size:18px;letter-spacing:-0.02em;color:#fff;">B2G <span style="color:var(--muted);">Assessoria</span></span>
+      </div>
+      <div class="footer-copy">Sistema de Identidade Visual · Red Noir Edition · v1.0</div>
+    </div>
+    <div class="footer-version">
+      <div style="text-align:right;">
+        <div class="footer-version-text" style="color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:0.08em;margin-bottom:4px;">Brandbook gerado para uso interno</div>
+        <div class="footer-version-text">Território: Institucional Premium · B2G</div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // ── Reveal on scroll ──
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.08 });
+  reveals.forEach(el => observer.observe(el));
+
+  // ── Checklist interativo ──
+  function toggleCheck(el) {
+    el.classList.toggle('done');
+    updateProgress();
+  }
+
+  function updateProgress() {
+    const items = document.querySelectorAll('.checklist-item');
+    const done = document.querySelectorAll('.checklist-item.done').length;
+    const total = items.length;
+    document.getElementById('progress-num').innerHTML = `${done}<span style="color:var(--crimson);">/${total}</span>`;
+    document.getElementById('progress-bar').style.width = `${(done/total)*100}%`;
+  }
+
+  // ── Active nav links ──
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-links a');
+
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(section => {
+      const sectionTop = section.offsetTop - 100;
+      if (window.scrollY >= sectionTop) current = section.getAttribute('id');
+    });
+    navLinks.forEach(link => {
+      link.style.color = link.getAttribute('href') === `#${current}` ? 'var(--white)' : '';
+    });
+  });
+</script>
+</body>
+</html>
